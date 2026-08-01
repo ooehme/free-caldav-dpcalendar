@@ -1,0 +1,2 @@
+-- The component rename migration is handled by the installer script.
+-- Version 1.3.0 requires no additional schema change.

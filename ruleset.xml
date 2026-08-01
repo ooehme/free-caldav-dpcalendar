@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<ruleset name="FreeCalDav">
+    <description>Joomla Coding Standards for com_freecaldav.</description>
+    <file>administrator</file>
+    <file>site</file>
+    <exclude-pattern>administrator/vendor/*</exclude-pattern>
+    <arg name="extensions" value="php"/>
+    <arg name="colors"/>
+    <rule ref="Joomla">
+        <!-- Typed, deliberately small classes do not repeat signatures in docblocks. -->
+        <exclude name="Joomla.Commenting.ClassComment"/>
+        <exclude name="Joomla.Commenting.FunctionComment"/>
+        <exclude name="Squiz.Commenting.VariableComment"/>
+        <!-- Joomla's MVC base class requires the inherited $default_view name. -->
+        <exclude name="Joomla.NamingConventions.ValidVariableName.MemberNotCamelCaps"/>
+    </rule>
+</ruleset>

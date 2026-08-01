@@ -1,0 +1,1 @@
+-- Version 1.2.1 changes no database schema.

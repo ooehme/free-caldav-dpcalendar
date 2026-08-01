@@ -1,0 +1,44 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: curl, dom, mbstring, openssl, simplexml, xmlreader, xmlwriter, zip
+          coverage: none
+      - name: Install development dependencies
+        run: composer install --no-interaction --prefer-dist
+      - name: Test and lint
+        run: composer check
+      - name: Build installation archive
+        shell: pwsh
+        run: ./build/package.ps1 -Php php -Composer composer
+      - name: Build Joomla update manifest
+        shell: pwsh
+        run: php build/create-update-manifest.php ooehme/free-caldav-dpcalendar $env:GITHUB_REF_NAME .build/updates.xml
+      - name: Publish release assets
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:GITHUB_REF_NAME.TrimStart('v')
+          $archive = ".build/free-caldav-dpcalendar-$version.zip"
+          if (gh release view $env:GITHUB_REF_NAME 2>$null) {
+              gh release upload $env:GITHUB_REF_NAME $archive .build/updates.xml --clobber
+          } else {
+              gh release create $env:GITHUB_REF_NAME $archive .build/updates.xml --verify-tag --generate-notes --title $env:GITHUB_REF_NAME
+          }

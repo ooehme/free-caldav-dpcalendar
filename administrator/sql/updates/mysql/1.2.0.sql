@@ -1,0 +1,2 @@
+-- Version 1.2.0 activates the existing per-calendar rw permission.
+-- No schema change is required.

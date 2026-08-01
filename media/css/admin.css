@@ -1,0 +1,289 @@
+.com-freecaldav {
+    --freecaldav-bg-soft: color-mix(in srgb, var(--body-bg, #fff) 88%, #4f46e5 12%);
+    --freecaldav-border: color-mix(in srgb, currentColor 14%, transparent);
+    --freecaldav-primary: var(--template-link-color, #4f46e5);
+    --freecaldav-success: #238636;
+}
+
+.com-freecaldav code {
+    word-break: break-all;
+}
+
+.com-freecaldav .freecaldav-panel {
+    border: 1px solid var(--freecaldav-border);
+    border-radius: 1rem;
+    box-shadow: 0 .5rem 1.8rem rgb(15 23 42 / 5%);
+    overflow: hidden;
+}
+
+.com-freecaldav .freecaldav-panel > .card-body {
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+
+.freecaldav-eyebrow {
+    color: var(--freecaldav-primary);
+    display: block;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .09em;
+    margin-bottom: .4rem;
+    text-transform: uppercase;
+}
+
+.freecaldav-status {
+    align-items: center;
+    background:
+        radial-gradient(circle at 85% 20%, rgb(255 255 255 / 16%), transparent 28%),
+        linear-gradient(125deg, #173a2b, #245c40);
+    border-radius: 1rem;
+    color: #fff;
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(15rem, 1fr) auto;
+    overflow: hidden;
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.freecaldav-status.is-warning {
+    background:
+        radial-gradient(circle at 85% 20%, rgb(255 255 255 / 15%), transparent 28%),
+        linear-gradient(125deg, #5a3c0b, #8a5d0e);
+}
+
+.freecaldav-status-main {
+    align-items: flex-start;
+    display: flex;
+    gap: .9rem;
+}
+
+.freecaldav-status .freecaldav-eyebrow {
+    color: rgb(255 255 255 / 72%);
+}
+
+.freecaldav-status-dot {
+    background: #58d68d;
+    border: .3rem solid rgb(255 255 255 / 18%);
+    border-radius: 50%;
+    box-sizing: content-box;
+    flex: 0 0 auto;
+    height: .65rem;
+    margin-top: .25rem;
+    width: .65rem;
+}
+
+.freecaldav-status.is-warning .freecaldav-status-dot {
+    background: #ffd166;
+}
+
+.freecaldav-metrics {
+    display: grid;
+    gap: 1px;
+    grid-template-columns: repeat(3, minmax(6rem, 1fr));
+}
+
+.freecaldav-metrics > div {
+    background: rgb(255 255 255 / 9%);
+    min-width: 7rem;
+    padding: .75rem 1rem;
+}
+
+.freecaldav-metrics > div:first-child {
+    border-radius: .7rem 0 0 .7rem;
+}
+
+.freecaldav-metrics > div:last-child {
+    border-radius: 0 .7rem .7rem 0;
+}
+
+.freecaldav-metrics strong,
+.freecaldav-metrics span {
+    display: block;
+}
+
+.freecaldav-metrics strong {
+    font-size: 1.45rem;
+    line-height: 1.2;
+}
+
+.freecaldav-metrics span {
+    color: rgb(255 255 255 / 72%);
+    font-size: .78rem;
+}
+
+.freecaldav-status-message {
+    grid-column: 1 / -1;
+}
+
+.freecaldav-avatar {
+    align-items: center;
+    background: var(--freecaldav-bg-soft);
+    border: 1px solid var(--freecaldav-border);
+    border-radius: .7rem;
+    color: var(--freecaldav-primary);
+    display: inline-flex;
+    flex: 0 0 2.4rem;
+    font-weight: 700;
+    height: 2.4rem;
+    justify-content: center;
+}
+
+.freecaldav-calendar-badge {
+    background: var(--freecaldav-bg-soft);
+    border: 1px solid var(--freecaldav-border);
+    color: var(--body-color, #273043);
+    font-weight: 500;
+}
+
+.freecaldav-empty {
+    align-items: center;
+    background: var(--freecaldav-bg-soft);
+    border: 1px dashed var(--freecaldav-border);
+    border-radius: .8rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 11rem;
+    padding: 2rem;
+    text-align: center;
+}
+
+.freecaldav-empty > [class^="icon-"] {
+    color: var(--freecaldav-primary);
+    font-size: 1.6rem;
+    margin-bottom: .75rem;
+}
+
+.freecaldav-empty p:last-child,
+.freecaldav-empty-compact p {
+    margin-bottom: 0;
+}
+
+.freecaldav-empty-compact {
+    min-height: 6rem;
+    padding: 1rem;
+}
+
+.freecaldav-advanced {
+    border-top: 1px solid var(--freecaldav-border);
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+}
+
+.freecaldav-advanced summary {
+    color: var(--freecaldav-primary);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.com-freecaldav .freecaldav-copy {
+    max-width: 70rem;
+}
+
+.freecaldav-secret {
+    background:
+        radial-gradient(circle at 90% 0, rgb(255 255 255 / 55%), transparent 30%),
+        linear-gradient(120deg, #e7f8ed, #d7f0ff);
+    border: 1px solid #9ac9af;
+    border-radius: 1rem;
+    color: #173125;
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: minmax(14rem, .7fr) minmax(18rem, 1.3fr);
+    padding: clamp(1.25rem, 3vw, 2rem);
+}
+
+.freecaldav-credentials {
+    display: grid;
+    gap: .8rem;
+}
+
+.freecaldav-credentials > div > span {
+    display: block;
+    font-size: .75rem;
+    font-weight: 700;
+    margin-bottom: .3rem;
+    text-transform: uppercase;
+}
+
+.freecaldav-credentials code {
+    color: inherit;
+    font-size: 1rem;
+}
+
+.freecaldav-permissions {
+    border: 1px solid var(--freecaldav-border);
+    border-radius: .75rem;
+    overflow: hidden;
+}
+
+.freecaldav-permission-row {
+    align-items: center;
+    display: flex;
+    gap: 1rem;
+    justify-content: space-between;
+    padding: .8rem 1rem;
+}
+
+.freecaldav-permission-row + .freecaldav-permission-row {
+    border-top: 1px solid var(--freecaldav-border);
+}
+
+.freecaldav-mode-toggle {
+    background: var(--freecaldav-bg-soft);
+    border: 1px solid var(--freecaldav-border);
+    border-radius: .55rem;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: .75rem;
+    overflow: hidden;
+}
+
+.freecaldav-mode-toggle > label {
+    cursor: pointer;
+    margin: 0;
+    padding: .35rem .6rem;
+}
+
+.freecaldav-mode-toggle > input {
+    height: 1px;
+    opacity: 0;
+    position: absolute;
+    width: 1px;
+}
+
+.freecaldav-mode-toggle > input:checked + label {
+    background: var(--freecaldav-primary);
+    color: #fff;
+    font-weight: 700;
+}
+
+.freecaldav-mode-toggle > input:focus-visible + label {
+    box-shadow: inset 0 0 0 2px var(--focus-ring-color, #fff);
+}
+
+@media (max-width: 900px) {
+    .freecaldav-status,
+    .freecaldav-secret {
+        grid-template-columns: 1fr;
+    }
+
+    .freecaldav-metrics {
+        width: 100%;
+    }
+}
+
+@media (max-width: 520px) {
+    .freecaldav-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .freecaldav-metrics > div:first-child,
+    .freecaldav-metrics > div:last-child {
+        border-radius: 0;
+    }
+
+    .freecaldav-permission-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}

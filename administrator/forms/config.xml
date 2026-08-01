@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<form addfieldprefix="OliverOehme\Component\FreeCalDav\Administrator\Field">
+    <fieldset name="service" label="COM_FREECALDAV_FIELDSET_SERVICE">
+        <field
+            name="calendar_ids"
+            type="calendars"
+            label="COM_FREECALDAV_CALENDARS_LABEL"
+            description="COM_FREECALDAV_CALENDARS_DESC"
+            multiple="true"
+            required="true"
+            layout="joomla.form.field.list-fancy-select"
+        />
+        <field
+            name="access_mode"
+            type="radio"
+            label="COM_FREECALDAV_ACCESS_MODE_LABEL"
+            layout="joomla.form.field.radio.switcher"
+            default="users_token"
+            validate="options"
+            filter="cmd"
+            required="true"
+            >
+            <option value="users">COM_FREECALDAV_ACCESS_USERS</option>
+            <option value="users_token">COM_FREECALDAV_ACCESS_USERS_TOKEN</option>
+            <option value="tokens">COM_FREECALDAV_ACCESS_TOKENS</option>
+        </field>
+    </fieldset>
+
+    <fieldset name="security" label="COM_FREECALDAV_FIELDSET_SECURITY">
+        <field
+            name="require_https"
+            type="radio"
+            label="COM_FREECALDAV_REQUIRE_HTTPS_LABEL"
+            layout="joomla.form.field.radio.switcher"
+            default="1"
+            filter="boolean"
+            >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field
+            name="trust_proxy_headers"
+            type="radio"
+            label="COM_FREECALDAV_TRUST_PROXY_LABEL"
+            description="COM_FREECALDAV_TRUST_PROXY_DESC"
+            layout="joomla.form.field.radio.switcher"
+            default="0"
+            filter="boolean"
+            >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+        <field
+            name="request_limit"
+            type="number"
+            label="COM_FREECALDAV_REQUEST_LIMIT_LABEL"
+            default="1048576"
+            min="1024"
+            max="10485760"
+            filter="integer"
+        />
+        <field
+            name="object_limit"
+            type="number"
+            label="COM_FREECALDAV_OBJECT_LIMIT_LABEL"
+            description="COM_FREECALDAV_OBJECT_LIMIT_DESC"
+            default="10000"
+            min="1"
+            max="50000"
+            filter="integer"
+        />
+    </fieldset>
+
+    <fieldset name="advanced" label="COM_FREECALDAV_FIELDSET_ADVANCED">
+        <field
+            name="rewrite_path"
+            type="text"
+            label="COM_FREECALDAV_REWRITE_PATH_LABEL"
+            default="caldav"
+            filter="string"
+            required="true"
+        />
+        <field
+            name="debug_logging"
+            type="radio"
+            label="COM_FREECALDAV_DEBUG_LABEL"
+            description="COM_FREECALDAV_DEBUG_DESC"
+            layout="joomla.form.field.radio.switcher"
+            default="0"
+            filter="boolean"
+            >
+            <option value="0">JNO</option>
+            <option value="1">JYES</option>
+        </field>
+    </fieldset>
+</form>
