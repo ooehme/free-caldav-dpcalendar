@@ -1,0 +1,2 @@
+-- The visible administrator menu label changed to "Free CalDAV".
+-- Version 1.3.1 requires no database schema change.

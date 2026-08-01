@@ -20,9 +20,9 @@ Externe DPCalendar-Plugin-Kalender werden nicht angeboten.
 
 ## Installation
 
-1. Das fertige `free-caldav-dpcalendar-1.3.0.zip` in Joomla unter
+1. Das fertige `free-caldav-dpcalendar-1.3.1.zip` in Joomla unter
    **System → Installieren → Erweiterungen** hochladen.
-2. **Komponenten → free-caldav-dpcalendar** öffnen.
+2. **Komponenten → Free CalDAV** öffnen.
 3. Mindestens einen Kalender ausdrücklich freigeben.
 4. HTTPS und den Rewrite konfigurieren.
 5. **Verbindung prüfen** ausführen.

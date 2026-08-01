@@ -61,7 +61,7 @@ $tests['manifest and required tree'] = static function () use ($root): void {
 	testAssert((string) $manifest->author === 'Oliver Oehme');
 	testAssert((string) $manifest->authorUrl === 'https://oliveroehme.de');
 	testAssert(!isset($manifest->authorEmail));
-	testAssert((string) $manifest->version === '1.3.0');
+	testAssert((string) $manifest->version === '1.3.1');
 	testAssert(
 		(string) $manifest->namespace === 'OliverOehme\Component\FreeCalDav'
 	);
@@ -184,6 +184,9 @@ $tests['access schema and legacy migration'] = static function () use ($root): v
 	$brandUpdate = file_get_contents(
 		$root . '/administrator/sql/updates/mysql/1.3.0.sql'
 	);
+	$labelUpdate = file_get_contents(
+		$root . '/administrator/sql/updates/mysql/1.3.1.sql'
+	);
 	$uninstall = file_get_contents(
 		$root . '/administrator/sql/uninstall.mysql.utf8.sql'
 	);
@@ -220,6 +223,7 @@ $tests['access schema and legacy migration'] = static function () use ($root): v
 	testAssert(str_contains($schema, '`revision` bigint unsigned'));
 	testAssert(str_contains($stateUpdate, '`revision` bigint unsigned'));
 	testAssert(str_contains($brandUpdate, 'no additional schema change'));
+	testAssert(str_contains($labelUpdate, 'no database schema'));
 	testAssert(str_contains($installer, 'migrateRenamedComponent'));
 	testAssert(str_contains($installer, '#__dpfreecaldav_profiles'));
 	testAssert(str_contains($installer, '#__freecaldav_profiles'));
@@ -234,12 +238,16 @@ $tests['neutral component identity and github updates'] = static function () use
 	);
 	$uidCodec = file_get_contents($root . '/administrator/src/Service/UidCodec.php');
 	$styles = file_get_contents($root . '/media/css/admin.css');
+	$adminLanguage = file_get_contents(
+		$root . '/administrator/language/en-GB/com_freecaldav.sys.ini'
+	);
 	testAssert(!str_contains($manifest, 'dpfreecaldav'));
 	testAssert(!str_contains($provider, 'Vendor\\Component'));
 	testAssert(str_contains($provider, 'OliverOehme\\Component\\FreeCalDav'));
 	testAssert(str_contains($calendar, "return 'calendar-'"));
 	testAssert(!str_contains($uidCodec, "'dp-event-"));
 	testAssert(!str_contains($styles, 'dpfree'));
+	testAssert(str_contains($adminLanguage, 'COM_FREECALDAV="Free CalDAV"'));
 
 	if (is_file($root . '/.github/workflows/release.yml'))
 	{
