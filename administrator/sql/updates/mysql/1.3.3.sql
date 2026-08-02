@@ -1,0 +1,2 @@
+-- The profile save-and-close action now uses Joomla's translated default label.
+-- Version 1.3.3 requires no database schema change.

@@ -11,6 +11,13 @@
         <exclude name="Joomla.Commenting.ClassComment"/>
         <exclude name="Joomla.Commenting.FunctionComment"/>
         <exclude name="Squiz.Commenting.VariableComment"/>
+        <!-- Joomla still references deprecated CSS sniffs; this project scans PHP only. -->
+        <exclude name="Squiz.CSS.ColonSpacing"/>
+        <exclude name="Squiz.CSS.DuplicateClassDefinition"/>
+        <exclude name="Squiz.CSS.EmptyClassDefinition"/>
+        <exclude name="Squiz.CSS.EmptyStyleDefinition"/>
+        <exclude name="Squiz.CSS.MissingColon"/>
+        <exclude name="Squiz.CSS.SemicolonSpacing"/>
         <!-- Joomla's MVC base class requires the inherited $default_view name. -->
         <exclude name="Joomla.NamingConventions.ValidVariableName.MemberNotCamelCaps"/>
     </rule>

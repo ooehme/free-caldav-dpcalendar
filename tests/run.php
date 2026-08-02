@@ -61,7 +61,7 @@ $tests['manifest and required tree'] = static function () use ($root): void {
 	testAssert((string) $manifest->author === 'Oliver Oehme');
 	testAssert((string) $manifest->authorUrl === 'https://oliveroehme.de');
 	testAssert(!isset($manifest->authorEmail));
-	testAssert((string) $manifest->version === '1.3.2');
+	testAssert((string) $manifest->version === '1.3.3');
 	testAssert(
 		(string) $manifest->namespace === 'OliverOehme\Component\FreeCalDav'
 	);
@@ -190,6 +190,9 @@ $tests['access schema and legacy migration'] = static function () use ($root): v
 	$toolbarUpdate = file_get_contents(
 		$root . '/administrator/sql/updates/mysql/1.3.2.sql'
 	);
+	$toolbarLabelUpdate = file_get_contents(
+		$root . '/administrator/sql/updates/mysql/1.3.3.sql'
+	);
 	$uninstall = file_get_contents(
 		$root . '/administrator/sql/uninstall.mysql.utf8.sql'
 	);
@@ -228,6 +231,7 @@ $tests['access schema and legacy migration'] = static function () use ($root): v
 	testAssert(str_contains($brandUpdate, 'no additional schema change'));
 	testAssert(str_contains($labelUpdate, 'no database schema'));
 	testAssert(str_contains($toolbarUpdate, 'no database schema'));
+	testAssert(str_contains($toolbarLabelUpdate, 'no database schema'));
 	testAssert(str_contains($installer, 'migrateRenamedComponent'));
 	testAssert(str_contains($installer, '#__dpfreecaldav_profiles'));
 	testAssert(str_contains($installer, '#__freecaldav_profiles'));
@@ -668,8 +672,9 @@ $tests['profile toolbar save and close actions'] = static function () use ($root
 	testAssert(str_contains($view, "ToolbarHelper::apply('profile.save')"));
 	testAssert(str_contains(
 		$view,
-		"ToolbarHelper::save('profile.save2close', 'JTOOLBAR_SAVE_AND_CLOSE')"
+		"ToolbarHelper::save('profile.save2close')"
 	));
+	testAssert(!str_contains($view, 'JTOOLBAR_SAVE_AND_CLOSE'));
 	testAssert(str_contains(
 		$view,
 		"ToolbarHelper::cancel('profile.cancel', 'JTOOLBAR_CLOSE')"

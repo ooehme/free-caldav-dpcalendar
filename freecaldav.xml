@@ -6,7 +6,7 @@
     <copyright>(C) 2026 Oliver Oehme</copyright>
     <license>https://www.gnu.org/licenses/gpl-3.0.html GNU/GPL</license>
     <authorUrl>https://oliveroehme.de</authorUrl>
-    <version>1.3.2</version>
+    <version>1.3.3</version>
     <description>COM_FREECALDAV_XML_DESCRIPTION</description>
     <namespace path="src">OliverOehme\Component\FreeCalDav</namespace>
     <scriptfile>script.php</scriptfile>

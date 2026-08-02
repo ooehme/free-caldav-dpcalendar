@@ -42,7 +42,7 @@ Stand: 2. August 2026
 | Effektive DPCalendar-ACL in der Profilansicht | statisch geprüft |
 | DELETE ausschließlich mit explizitem `core.delete` | bestanden |
 | Zugriffsebene authentifizierter Kalender trotz Gast-Initialisierung | bestanden |
-| SQL-Installation, Updates 1.1.0 bis 1.3.2 und Deinstallation | bestanden |
+| SQL-Installation, Updates 1.1.0 bis 1.3.3 und Deinstallation | bestanden |
 | Migration des bisherigen Einzel-Tokens | statisch geprüft |
 | Kalender-Schreibschutz und Verbot direkter DPCalendar-SQL-Zugriffe | bestanden |
 | System-Cache nach Konfigurations- und Tokenänderungen | bestanden |
