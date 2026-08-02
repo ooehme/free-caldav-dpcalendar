@@ -61,7 +61,7 @@ $tests['manifest and required tree'] = static function () use ($root): void {
 	testAssert((string) $manifest->author === 'Oliver Oehme');
 	testAssert((string) $manifest->authorUrl === 'https://oliveroehme.de');
 	testAssert(!isset($manifest->authorEmail));
-	testAssert((string) $manifest->version === '1.3.1');
+	testAssert((string) $manifest->version === '1.3.2');
 	testAssert(
 		(string) $manifest->namespace === 'OliverOehme\Component\FreeCalDav'
 	);
@@ -187,6 +187,9 @@ $tests['access schema and legacy migration'] = static function () use ($root): v
 	$labelUpdate = file_get_contents(
 		$root . '/administrator/sql/updates/mysql/1.3.1.sql'
 	);
+	$toolbarUpdate = file_get_contents(
+		$root . '/administrator/sql/updates/mysql/1.3.2.sql'
+	);
 	$uninstall = file_get_contents(
 		$root . '/administrator/sql/uninstall.mysql.utf8.sql'
 	);
@@ -224,6 +227,7 @@ $tests['access schema and legacy migration'] = static function () use ($root): v
 	testAssert(str_contains($stateUpdate, '`revision` bigint unsigned'));
 	testAssert(str_contains($brandUpdate, 'no additional schema change'));
 	testAssert(str_contains($labelUpdate, 'no database schema'));
+	testAssert(str_contains($toolbarUpdate, 'no database schema'));
 	testAssert(str_contains($installer, 'migrateRenamedComponent'));
 	testAssert(str_contains($installer, '#__dpfreecaldav_profiles'));
 	testAssert(str_contains($installer, '#__freecaldav_profiles'));
@@ -651,6 +655,30 @@ $tests['configuration cache invalidation'] = static function () use ($root): voi
 	testAssert(str_contains($repository, '->clean();'));
 	testAssert(str_contains($controller, 'new AccessRepository('));
 	testAssert(str_contains($profileController, 'Session::checkToken('));
+};
+
+$tests['profile toolbar save and close actions'] = static function () use ($root): void {
+	$view = file_get_contents(
+		$root . '/administrator/src/View/Profile/HtmlView.php'
+	);
+	$controller = file_get_contents(
+		$root . '/administrator/src/Controller/ProfileController.php'
+	);
+
+	testAssert(str_contains($view, "ToolbarHelper::apply('profile.save')"));
+	testAssert(str_contains(
+		$view,
+		"ToolbarHelper::save('profile.save2close', 'JTOOLBAR_SAVE_AND_CLOSE')"
+	));
+	testAssert(str_contains(
+		$view,
+		"ToolbarHelper::cancel('profile.cancel', 'JTOOLBAR_CLOSE')"
+	));
+	testAssert(str_contains($controller, 'public function save2close(): void'));
+	testAssert(str_contains(
+		$controller,
+		'$close ? $this->configUrl() : $this->profileUrl($profileId)'
+	));
 };
 
 $failures = 0;

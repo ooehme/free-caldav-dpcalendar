@@ -146,7 +146,8 @@ final class HtmlView extends BaseHtmlView
 			'users'
 		);
 		ToolbarHelper::apply('profile.save');
-		ToolbarHelper::cancel('profile.cancel');
+		ToolbarHelper::save('profile.save2close', 'JTOOLBAR_SAVE_AND_CLOSE');
+		ToolbarHelper::cancel('profile.cancel', 'JTOOLBAR_CLOSE');
 
 		parent::display($tpl);
 	}

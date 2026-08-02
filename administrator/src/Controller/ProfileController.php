@@ -26,6 +26,16 @@ final class ProfileController extends BaseController
 {
 	public function save(): void
 	{
+		$this->saveProfile(false);
+	}
+
+	public function save2close(): void
+	{
+		$this->saveProfile(true);
+	}
+
+	private function saveProfile(bool $close): void
+	{
 		$this->assertAllowed();
 		$model = $this->getProfileModel();
 		$form = $model->getForm();
@@ -58,7 +68,9 @@ final class ProfileController extends BaseController
 		{
 			$profileId = $model->save($validData);
 			$this->app->enqueueMessage(Text::_('COM_FREECALDAV_PROFILE_SAVED'));
-			$this->setRedirect($this->profileUrl($profileId));
+			$this->setRedirect(
+				$close ? $this->configUrl() : $this->profileUrl($profileId)
+			);
 		}
 		catch (Throwable $exception)
 		{

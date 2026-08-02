@@ -20,7 +20,7 @@ Externe DPCalendar-Plugin-Kalender werden nicht angeboten.
 
 ## Installation
 
-1. Das fertige `free-caldav-dpcalendar-1.3.1.zip` in Joomla unter
+1. Das fertige `free-caldav-dpcalendar-1.3.2.zip` in Joomla unter
    **System → Installieren → Erweiterungen** hochladen.
 2. **Komponenten → Free CalDAV** öffnen.
 3. Mindestens einen Kalender ausdrücklich freigeben.
@@ -44,7 +44,7 @@ Installations-ZIP werden bei einem GitHub-Release automatisch veröffentlicht:
 https://github.com/ooehme/free-caldav-dpcalendar/releases/latest/download/updates.xml
 ```
 
-Ein Tag wie `v1.3.1` muss der Version in `freecaldav.xml` entsprechen. GitHub
+Ein Tag wie `v1.3.2` muss der Version in `freecaldav.xml` entsprechen. GitHub
 Actions prüft den Code, baut das ZIP und hängt beide Dateien an das Release.
 
 ## Konfiguration

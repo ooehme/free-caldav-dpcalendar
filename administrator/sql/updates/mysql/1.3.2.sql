@@ -1,0 +1,2 @@
+-- The profile toolbar now offers separate save and save-and-close actions.
+-- Version 1.3.2 requires no database schema change.
